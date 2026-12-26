@@ -30,6 +30,14 @@ void ToggleEnglishOrNot(bool EnglishOrNot) {
 	}
 }
 
+/*
+fcitx(https://github.com/cute-jumper/fcitx.el) 的调用规范是:
+- 调用 ~fcitx-remote.exe~ 获取当前输入法状态: "1" means English; "2" means NonEnglish(say Chinese);
+- 调用 ~fcitx-remote.exe -c~ 直接切换到 English;
+- 调用 ~fcitx-remote.exe -o~ 切换到 NonEnglish;
+
+所以本程序里面不能随便更改 调用参数 和 返回参数, 但可以新增参数. 本程序新增参数 "1" 和 "2" 来适配 vscode 的调用.
+*/
 int _tmain(int argc, _TCHAR* argv[]) {
     if (argc > 1) {
         if (!_tcscmp(argv[1], _T("-c"))) {

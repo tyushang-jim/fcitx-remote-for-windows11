@@ -8,10 +8,36 @@ Changes compared to fcitx-remote-for-windows:
 - fcitx-remote-for-windows toggle keyboard-layout by simulating hotkey, while this project toggle keyboard-layout by PostMessage() to Windows11.
     - So there's no need to care about =ALT+SHIFT= or =WIN+SPACE= stuff.
 
+* 运行机制
+fcitx(https://github.com/cute-jumper/fcitx.el) 的调用规范是:
+- 调用 ~fcitx-remote.exe~ 获取当前输入法状态: "1" means English; "2" means NonEnglish(say Chinese);
+    - 对应源码里的 ~(defun fcitx-check-status () ...)~
+- 调用 ~fcitx-remote.exe -c~ 直接切换到 English;
+    - 对应源码里的 ~(defun fcitx--deactivate-proc () (call-process fcitx-remote-command nil nil nil "-c"))~
+- 调用 ~fcitx-remote.exe -o~ 切换到 NonEnglish;
+    - 对应源码里的 ~(defun fcitx--activate-proc () (call-process fcitx-remote-command nil nil nil "-o"))~
+
+所以本程序里面不能随便更改 调用参数 和 返回参数, 但可以新增参数. 本程序新增参数 "1" 和 "2" 来适配 vscode 的调用.
+
+* VsCode Support
+本项目也可以支持 VsCode, 因为我们在 fcitx 调用规范的基础上, 新增了调用参数. 只要在 vscode settings.json 里面更新如下配置即可:
+#+begin_src json
+{
+    # Other configs.
+
+    "vim.autoSwitchInputMethod.enable": true,
+    "vim.autoSwitchInputMethod.obtainIMCmd": "C:\\your\\dir\\fcitx-remote.exe",
+    "vim.autoSwitchInputMethod.switchIMCmd": "C:\\your\\dir\\fcitx-remote.exe {im}",
+    "vim.autoSwitchInputMethod.defaultIM": "1",
+
+    # Other configs.
+}
+#+end_src
+
 * Build Instructions
 ** Build by Yourself
-   This project is built from Visual Studio 2022. Import the project
-   into Visual Studio and build the executable file.
+   This project is built from Visual Studio 2022. Import the project into Visual Studio and build the executable file.
+   Or you can use "github -> Actions -> MSBuild" to build this project.
 
 ** Use pre-built releases
    You can download the pre-built releases at [github release] page of this project.
