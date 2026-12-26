@@ -1,9 +1,7 @@
 ﻿#include "stdafx.h"
 
+#include <string.h>
 #include <Windows.h>
-#include <iostream>
-
-using namespace std;
 
 #define EN_US 0x0409
 #define ZH_CN 0x0804
@@ -43,8 +41,10 @@ int _tmain(int argc, _TCHAR* argv[]) {
         else if (!_tcscmp(argv[1], _T("-o"))) {
             ToggleEnglishOrNot(false);
         }
-    } else {  // if no arg, print 1 for english, 2 for non english.
-        cout << (IsEnglish() ? 1 : 2) << endl;
+    } else {  // if no arg, print current keyboard layout.
+        const char* text = IsEnglish() ? "English\n" : "Chinese\n";
+        DWORD written;
+        WriteFile(GetStdHandle(STD_OUTPUT_HANDLE), text, static_cast<DWORD>(strlen(text)), &written, NULL);
     }
 
     return 0;
