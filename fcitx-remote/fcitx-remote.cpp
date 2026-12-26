@@ -38,21 +38,26 @@ fcitx(https://github.com/cute-jumper/fcitx.el) 的调用规范是:
 
 所以本程序里面不能随便更改 调用参数 和 返回参数, 但可以新增参数. 本程序新增参数 "1" 和 "2" 来适配 vscode 的调用.
 */
-int _tmain(int argc, _TCHAR* argv[]) {
+int main(int argc, char* argv[]) {
     if (argc > 1) {
-        if (!_tcscmp(argv[1], _T("-c"))) {
-            ToggleEnglishOrNot(true);   // For emacs/fcitx, Toggle english if 1st arg is "-c";
-        } else if (!_tcscmp(argv[1], _T("-o"))) {
-            ToggleEnglishOrNot(false);  // For emacs/fcitx, Toggle non english if 1st arg is "-o" ;
-        } else if (!_tcscmp(argv[1], _T("1"))) {
-            ToggleEnglishOrNot(true);   // For vscode, Toggle english if 1st arg is "1";
-        } else if (!_tcscmp(argv[1], _T("2"))) {
-            ToggleEnglishOrNot(false);  // For vscode, Toggle non english if 1st arg is "2";
+        char option = argv[1][0];
+        if (option == '-') {  // Skip "-"
+            option = argv[1][1];
+        }
+        switch (option) {
+            case 'c':  // For emacs/fcitx, Toggle english if 1st arg is "-c";
+            case '1':  // For vscode, Toggle english if 1st arg is "1";
+                ToggleEnglishOrNot(true);
+                break;
+            case 'o':  // For emacs/fcitx, Toggle non english if 1st arg is "-o" ;
+            case '2':  // For vscode, Toggle non english if 1st arg is "2";
+                ToggleEnglishOrNot(false);
+                break;
         }
     } else {  // if no arg, print 1 for english, 2 for non english.
-        const char* text = IsEnglish() ? "1\n" : "2\n";
-        DWORD written;
-        WriteFile(GetStdHandle(STD_OUTPUT_HANDLE), text, 2, &written, NULL);
+        // Use windows internal api to save space, <iostream> will make exe bigger.
+        const char* res = IsEnglish() ? "1\n" : "2\n";
+        WriteFile(GetStdHandle(STD_OUTPUT_HANDLE), res, 2, NULL, NULL);
     }
 
     return 0;
