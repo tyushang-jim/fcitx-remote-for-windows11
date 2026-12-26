@@ -41,10 +41,10 @@ int _tmain(int argc, _TCHAR* argv[]) {
         else if (!_tcscmp(argv[1], _T("-o"))) {
             ToggleEnglishOrNot(false);
         }
-    } else {  // if no arg, print current keyboard layout.
-        const char* text = IsEnglish() ? "English\n" : "Chinese\n";
+    } else {  // if no arg, print 1 for english, 2 for non english.
+        const char* text = IsEnglish() ? "1\n" : "2\n";
         DWORD written;
-        WriteFile(GetStdHandle(STD_OUTPUT_HANDLE), text, static_cast<DWORD>(strlen(text)), &written, NULL);
+        WriteFile(GetStdHandle(STD_OUTPUT_HANDLE), text, 2, &written, NULL);
     }
 
     return 0;
