@@ -21,8 +21,7 @@ void ToggleEnglishOrNot(bool EnglishOrNot) {
     if (EnglishOrNot) {
         // Set KeyboardLayout to English.
 		PostMessage(GetForegroundWindow(), WM_INPUTLANGCHANGEREQUEST, 0, EN_US);
-    }
-    else {
+    } else {
         // Set KeyboardLayout to Non English.
 		if (IsEnglish()) {
 			PostMessage(GetForegroundWindow(), WM_INPUTLANGCHANGEREQUEST, 
@@ -33,13 +32,14 @@ void ToggleEnglishOrNot(bool EnglishOrNot) {
 
 int _tmain(int argc, _TCHAR* argv[]) {
     if (argc > 1) {
-        // Toggle english if 1st arg is "-c";
         if (!_tcscmp(argv[1], _T("-c"))) {
-            ToggleEnglishOrNot(true);
-        }
-        // Toggle non english if 1st arg is "-o" ;
-        else if (!_tcscmp(argv[1], _T("-o"))) {
-            ToggleEnglishOrNot(false);
+            ToggleEnglishOrNot(true);   // For emacs/fcitx, Toggle english if 1st arg is "-c";
+        } else if (!_tcscmp(argv[1], _T("-o"))) {
+            ToggleEnglishOrNot(false);  // For emacs/fcitx, Toggle non english if 1st arg is "-o" ;
+        } else if (!_tcscmp(argv[1], _T("1"))) {
+            ToggleEnglishOrNot(true);   // For vscode, Toggle english if 1st arg is "1";
+        } else if (!_tcscmp(argv[1], _T("2"))) {
+            ToggleEnglishOrNot(false);  // For vscode, Toggle non english if 1st arg is "2";
         }
     } else {  // if no arg, print 1 for english, 2 for non english.
         const char* text = IsEnglish() ? "1\n" : "2\n";
