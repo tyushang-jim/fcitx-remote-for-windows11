@@ -47,5 +47,5 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: fcitx-remote-win32
-        path: fcitx-remote/Release/*.exe
+        path: Release/fcitx-remote.exe
 
